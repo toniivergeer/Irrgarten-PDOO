@@ -5,6 +5,7 @@
 package irrgarten;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /**
  *
@@ -199,17 +200,18 @@ public class Player {
      * @param w Arma a recibir.
      */
     private void receiveWeapon(Weapon w){ 
-        for(Weapon wi : weapons){
-            boolean discard = wi.discard();
+        Iterator<Weapon> it = weapons.iterator();
+        
+        while(it.hasNext()){
+            Weapon wi = it.next();
             
-            if(discard){
-                weapons.remove(wi);
+            if(wi.discard()){
+                it.remove();
             }
+            
         }
         
-        int size = weapons.size();
-        
-        if(size < MAX_WEAPONS){
+        if(weapons.size() < MAX_WEAPONS){
             weapons.add(w);
         }
     }
@@ -220,17 +222,18 @@ public class Player {
      * @param s Escudo a recibir.
      */
     private void receiveShield(Shield s){ 
-        for(Weapon si : weapons){
-            boolean discard = si.discard();
+        Iterator<Shield> it = shields.iterator();
+        
+        while(it.hasNext()){
+            Shield si = it.next();
             
-            if(discard){
-                shields.remove(si);
+            if(si.discard()){
+                it.remove();
             }
+            
         }
         
-        int size = shields.size();
-        
-        if(size < MAX_SHIELDS){
+        if(shields.size() < MAX_SHIELDS){
             shields.add(s);
         }
     }
