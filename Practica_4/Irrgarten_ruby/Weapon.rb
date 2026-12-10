@@ -2,32 +2,20 @@
 
 module Irrgarten
 
-  class Weapon
+  class Weapon < CombatElement
 
     def initialize(power,uses)
-      @power = power
-      @uses = uses
+      super(power,uses)
     end 
 
     def attack
-      salida = @power
-      
-      if(@uses > 0)then
-        @uses -= 1 #equivalente a @uses = @uses - 1
-      else
-        salida = 0
-      end
-
-      return salida
-    end
-
-    def discard
-      return Dice.discard_element(@uses)
+      return produce_effect
     end
 
     def to_s #clase toString()
-      "W[p: #{@power},#{@uses}]"
-    end                                     
+      return "Weapon: #{super.to_s}"
+    end           
+
   end #class Weapon
 
 end #module Irrgarten
