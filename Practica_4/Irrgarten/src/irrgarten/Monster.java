@@ -8,18 +8,12 @@ package irrgarten;
  *
  * @author Toni Verger Vallespir
  */
-public class Monster {
+public class Monster extends LabyrinthCharacter {
     
     // ----------------- DECLARACION VARIABLES -----------------
     
     private static final int VOID = -1;
     private static final int INITIAL_HEALTH = 5;
-    private String name;
-    private float intelligence;
-    private float strength;
-    private float health;
-    private int row;
-    private int col;
     
     // ----------------- CONSTRUCTOR -----------------
     
@@ -28,37 +22,30 @@ public class Monster {
     * indicados. Inicializa la salud con el valor inicial y establece su posición 
     * como no asignada.
     *
-    * @param aName Nombre del monstruo.
-    * @param aIntelligence Nivel de inteligencia del monstruo.
-    * @param aStrength Nivel de fuerza del monstruo.
+    * @param name Nombre del monstruo.
+    * @param intelligence Nivel de inteligencia del monstruo.
+    * @param strength Nivel de fuerza del monstruo.
     */
-    public Monster(String aName, float aIntelligence,
-            float aStrength){
-        health = INITIAL_HEALTH;
-        name = aName;
-        intelligence = aIntelligence;
-        strength = aStrength;
-        row = VOID;
-        col = VOID;
+    public Monster(String name, float intelligence,
+            float strength){
+        
+        super(name, intelligence, strength, INITIAL_HEALTH);
+        
+        super.setPos(VOID, VOID);
+     
     }
     
     // ----------------- METODOS PUBLIC -----------------
     
-    /**
-     * @brief Comprueba si el monstruo está muerto. El monstruo estará muerto si
-     * su salud es menor o igual a 0.
-     * @return True si el monstruo está muerto. False otherwise.
-     */
-    public boolean dead(){
-    return (health <= 0); 
-    }
+    
     
     /**
      * @brief Decide aleatoriamente la potencia de ataque del monstruo.
      * @return Potencia de ataque.
      */
+    @Override // Es un método abstracto de la clase padre, implementado en el hijo.
     public float attack(){
-        return (Dice.intensity(strength));
+        return (Dice.intensity(getStrength()));
     }
     
     /**
@@ -66,11 +53,12 @@ public class Monster {
      * @param receivedAttack Valor de ataque recibido al monstruo.
      * @return True si el monstruo ha muerto. False en caso contrario.
      */
+    @Override // Es un método abstracto de la clase padre, implementado en el hijo.
     public boolean defend(float receivedAttack){
         boolean isDead = dead();
         
         if(!isDead){
-            float defensiveEnergy = Dice.intensity(intelligence);
+            float defensiveEnergy = Dice.intensity(getIntelligence());
             
             if(defensiveEnergy < receivedAttack){
                 gotWounded();
@@ -79,40 +67,6 @@ public class Monster {
         }
         
         return isDead;
-    }
-    
-    /**
-     * @brief Establece la posición del monstruo.
-     * @param row Fila de la casilla establecida.
-     * @param col Columna de la casilla establecida.
-     * @post El objeto tiene establecida una posición marcada por (row,col).
-     */
-    public void setPos(int row, int col){
-        this.row = row;
-        this.col = col;   
-    }
-    
-    /**
-     * @brief Redacta las estadísticas del monstruo.
-     * @return Cadena de texto con el nombre y los atributos del monstruo, así
-     * como su posición.
-     */
-    @Override
-    public String toString(){
-        return "Monster: " + name + "\n" +
-                "- Health: " + health + "\n" +
-                "- Strength: " + strength + "\n" +
-                "- Intelligence: " + intelligence + "\n" +
-                "- (x,y): (" + row + "," + col + ")"; 
-       } 
-    
-    // ----------------- METODOS PRIVATE -----------------
-    
-    /**
-     * @brief Disminuye en una unidad la vida del monstruo.
-     */
-    private void gotWounded(){
-        health--;
     }
 }
 

@@ -8,40 +8,25 @@ package irrgarten;
  *
  * @author Toni Verger Vallespir
  */
-public class Shield {
+public class Shield extends CombatElement {
     
     // ----------------- DECLARACION VARIABLES -----------------
     
-    private float protection;
-    private int uses;
+    // Las hereda de la clase padre.
     
     // ----------------- CONSTRUCTOR -----------------
     
-    public Shield(float aProtection, int someUses){
-        protection = aProtection;
-        uses = someUses;
+    public Shield(float protection, int uses){
+        super(protection,uses); // super() llama al constructor padre.
     }
-    
     // ----------------- METODOS PUBLIC -----------------
     
-    public float protect() {
-        float salida = protection;
-        if(uses > 0){
-            uses--;
-        } else{
-            salida = 0.0f; 
-        }
-        
-        return salida;
+    public float protect(){
+        return produceEffect();
     }
     
-    public boolean discard(){
-        return Dice.discardElement(uses);
-    }
-    
-
     @Override
-    public String toString() {
-        return "S[p:" + protection + ", u:" + uses + "]";
+    public String toString(){
+        return "Shield: " + super.toString();
     }
 }

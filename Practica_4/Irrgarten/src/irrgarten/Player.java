@@ -5,13 +5,14 @@
 package irrgarten;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 
 /**
  *
  * @author Toni Verger Vallespir
  */
-public class Player {
+public class Player extends LabyrinthCharacter{
     
     // ----------------- DECLARACION VARIABLES -----------------
     
@@ -20,14 +21,8 @@ public class Player {
     private static final int INITIAL_HEALTH = 10;
     private static final int HITS2LOSE = 3;
     private static final int VOID = -1;
-    private String name;
-    private char number;
-    private float intelligence;
-    private float strength;
-    private float health;
-    private int row;
-    private int col;
-    private int consecutiveHits = 0; //no añadimos final porque va a cambiar.
+    private final char number;
+    private int consecutiveHits; //no añadimos final porque va a cambiar.
     private ArrayList<Weapon> weapons;
     private ArrayList<Shield> shields;
     
@@ -41,15 +36,18 @@ public class Player {
      */
     public Player(char number, float intelligence, float strength){
         
-        this.name = "Player #" + number; //p.e: Player #2
-        this.number = number; //Conservamos el numero de jugador por si acaso.
-        this.intelligence = intelligence;
-        this.strength = strength;
-        this.health = INITIAL_HEALTH;
-        this.row = VOID; //inicializamos al jugador FUERA del tablero.
-        this.col = VOID;
+        super("Player #" + number,
+                intelligence,
+                strength,
+                INITIAL_HEALTH);
+        
+        this.number = number; // Guardamos el number, por si acaso.
+        this.consecutiveHits = 0;
+        
+        super.setPos(VOID, VOID); 
+     
         this.weapons = new ArrayList<>(); //declaramos como listas vacías.
-        this.shields = new ArrayList<>();
+        this.shields = new ArrayList<>(); //declaramos como listas vacías.
     }
     
     // ----------------- METODOS PUBLIC -----------------
@@ -59,26 +57,10 @@ public class Player {
      * de armas y escudos. Reestablece los golpes consecutivos.
      */
     public void resurrect(){
-        this.health = INITIAL_HEALTH;
+        super.setHealth(INITIAL_HEALTH);
         this.weapons.clear(); //vaciar listas en Java
         this.shields.clear(); //vaciar listas en Java
         this.resetHits(); 
-    }
-    
-    /**
-     * @brief Consultor.
-     * @return Fila del jugador.
-     */
-    public int getRow(){
-        return row;
-    }
-    
-    /**
-     * @brief Consultor.
-     * @return Columna del jugador.
-     */
-    public int getCol(){
-        return col;
     }
     
     /**
@@ -87,34 +69,6 @@ public class Player {
      */
     public char getNumber(){
         return number;
-    }
-    
-    /**
-     * @brief Consultor.
-     * @return Nombre del jugador.
-     */
-    public String getName(){
-        return name;
-    }
-    
-    /**
-     * @brief Establece la posición de un jugador.
-     * @param row Fila de la cassilla establecida.
-     * @param col Columna de la casilla establecida.
-     * @post El objeto tiene establecida una posición marcada por (row,col).
-     */
-    public void setPos(int row, int col){
-        this.row = row;
-        this.col = col;
-    }
-    
-    /**
-     * @brief Consulta si el jugador está muerto. Un jugador estará muerto si su
-     * salud es menor o igual a 0.
-     * @return True si el jugadr está muerto. False otherwise.
-     */
-    public boolean dead(){
-        return(health <= 0);
     }
     
     /**
@@ -140,8 +94,10 @@ public class Player {
      * fuerza junto con la de todas sus armas.
      * @return Potencia de ataque total.
      */
+    
+    @Override // Es un método abstracto de la clase padre, implementado en el hijo.
     public float attack(){
-        return strength + sumWeapons();
+        return getStrength() + sumWeapons();
     }
     
     /**
@@ -149,6 +105,7 @@ public class Player {
      * @param receivedAttack valor del ataque que recibe el jugador.
      * @return True si el jugador pierde, false en caso contrario.
      */
+    @Override // Es un método abstracto de la clase padre, implementado en el hijo.
     public boolean defend(float receivedAttack){ 
         return manageHit(receivedAttack);
     }
@@ -173,24 +130,17 @@ public class Player {
         }
         
         int extraHealth = Dice.healthReward();
-        health += extraHealth;
+        
+        super.setHealth(super.getHealth() + extraHealth);
+        
         
     }
     
-    /**
-     * @brief Redacta las estadísticas del jugador.
-     * @return Cadena de texto con el nombre y los atributos del jugador, así
-     * como su posición.
-     */
     @Override
     public String toString(){
-        return name + ":\n" +
-                "- Health: " + health + "\n" +
-                "- Intelligence: " + intelligence + "\n" +
-                "- Strength: " + strength + "\n" +
-                "- (x,y): (" + getRow() + "," + getCol() + ")" + "\n" +
-                "- ConsecutiveHits: " + consecutiveHits;
+        return super.toString() + "-ConsecutiveHits: " + consecutiveHits + "\n";
     }
+    
     
     // ----------------- METODOS PRIVATE -----------------
     
@@ -304,7 +254,7 @@ public class Player {
      * @return Energía defensiva del jugador total.
      */
     private float defensiveEnergy(){
-        return intelligence + sumShields();
+        return getIntelligence() + sumShields();
     }
     
     /**
@@ -317,7 +267,7 @@ public class Player {
         float defense = defensiveEnergy();
         
         if(defense < receivedAttack){
-            gotWounded();
+            super.gotWounded();
             incConsecutiveHits();
         }
         else{
@@ -340,13 +290,6 @@ public class Player {
      */
     private void resetHits(){
         consecutiveHits = 0;
-    }
-    
-    /**
-     * @brief Decrementa en una unidad los puntos de salud.
-     */
-    private void gotWounded(){
-        health--;
     }
     
     /**

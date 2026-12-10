@@ -4,6 +4,7 @@
  */
 package irrgarten;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 /**
@@ -124,7 +125,7 @@ public class Dice {
      * @return Número aleatorio entre 0 y MAX_INTELLIGENCE.
      */
     public static float randomIntelligence(){
-        return generator.nextFloat() * MAX_INTELLIGENCE;
+        return generator.nextFloat() * getMaxIntelligence();
     }
     
     /**
@@ -133,7 +134,7 @@ public class Dice {
      * @return Número aleatorio entre 0 y MAX_STRENGTH.
      */
     public static float randomStrength(){
-        return generator.nextFloat() * MAX_STRENGTH;
+        return generator.nextFloat() * getMaxStrength();
     }
     
     /**
@@ -141,7 +142,7 @@ public class Dice {
      * @return True si el jugador revive, False otherwise.
      */
     public static boolean resurrectPlayer(){
-        return(generator.nextFloat() < RESURRECT_PROB);
+        return(generator.nextFloat() < getResurrectProb());
     }
     
     /**
@@ -149,7 +150,7 @@ public class Dice {
      * @return Número de armas obtenidas, entre 0 y WEAPONS_REWARD.
      */
     public static int weaponsReward(){
-        return generator.nextInt(WEAPONS_REWARD);
+        return generator.nextInt(getWeaponsReward());
     }
     
     /**
@@ -157,7 +158,7 @@ public class Dice {
      * @return Número de escudos obtenidos, entre 0 y SHIELDS_REWARD.
      */
     public static int shieldsReward(){
-        return generator.nextInt(SHIELDS_REWARD);
+        return generator.nextInt(getShieldsReward());
     }
     
     /**
@@ -165,7 +166,7 @@ public class Dice {
      * @return Número de curación obtenida, entre 0 y HEALTH_REWARD.
      */
     public static int healthReward(){
-        return generator.nextInt(HEALTH_REWARD);
+        return generator.nextInt(getHealthReward());
     }
     
     /**
@@ -189,7 +190,7 @@ public class Dice {
      * @return Usos restantes (entre 0 y MAX_USES).
      */
     public static int usesLeft(){
-        return generator.nextInt(MAX_USES);
+        return generator.nextInt(getMaxUses());
     }
     
     /**
@@ -214,11 +215,38 @@ public class Dice {
     */
     public static boolean discardElement(int usesLeft){
         float probability = 0.0f;
-        if(usesLeft < MAX_USES && usesLeft >= 0){
-            probability = 1.0f - ((float) usesLeft / MAX_USES);
+        if(usesLeft < getMaxUses() && usesLeft >= 0){
+            probability = 1.0f - ((float) usesLeft / getMaxUses());
         }
         
         return generator.nextFloat() < probability;
+    }
+    
+    /**
+     * Calcula la dirección de movimiento preferente con una 
+     * probabilidad proporcional al valor de inteligencia suministrado. En el caso de no
+     * generar como resultado la dirección indicada por el primer parámetro, se 
+     * elegirá una al azar de las válidas
+     * @param preference dirección de movimiento preferente
+     * @param validMoves conjunto de direcciones válidas.
+     * @param intelligence valor de inteligencia suministrado
+     * @return Dirección resultante según la probabilidad.
+     */
+    public static Directions nextStep(Directions preference, 
+            ArrayList<Directions> validMoves, float intelligence){
+        
+        float prob = intelligence / getMaxIntelligence();
+        
+        if(generator.nextFloat() < prob && validMoves.contains(preference)){
+            return preference;
+           
+        }
+        else{
+            return validMoves.get(randomPos(validMoves.size()));
+        }
+        
+        
+        
     }
 }
 

@@ -8,39 +8,25 @@ package irrgarten;
  *
  * @author Toni Verger Vallespir
  */
-public class Weapon {
+public class Weapon extends CombatElement {
     
     // ----------------- DECLARACION VARIABLES -----------------
     
-    private float power;
-    private int uses;
+    // Las hereda de la clase padre.
     
     // ----------------- CONSTRUCTOR -----------------
     
-    public Weapon(float aPower, int someUses){
-        power = aPower;
-        uses = someUses;
+    public Weapon(float power, int uses){
+        super(power,uses); // super() llama al constructor padre.
     }
-    
     // ----------------- METODOS PUBLIC -----------------
     
-    public float attack() {
-        float salida = power;
-        if(uses > 0){
-            uses--;
-        } else{
-            salida = 0.0f;
-        }
-        
-        return salida;
-    }
-    
-    public boolean discard(){
-        return Dice.discardElement(uses);
+    public float attack(){
+        return produceEffect();
     }
     
     @Override
-    public String toString() {
-        return "W[p:" + power + ", u:" + uses + "]";
+    public String toString(){
+        return "Weapon: " + super.toString();
     }
 }
