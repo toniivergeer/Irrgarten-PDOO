@@ -20,9 +20,9 @@ public class Game {
     private static final int EXIT_ROW = 9;
     private static final int EXIT_COL = 9;
     private static final int N_MONSTRUOS = 4;
-    private ArrayList<Player> players;
-    private ArrayList<Monster> monsters;
-    private Labyrinth labyrinth;
+    private final ArrayList<Player> players;
+    private final ArrayList<Monster> monsters;
+    private final Labyrinth labyrinth;
     private int currentPlayerIndex;
     private Player currentPlayer;
     private String log;

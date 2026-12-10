@@ -55,6 +55,10 @@ public abstract class LabyrinthCharacter {
         return health;
     }
     
+    protected String getName(){
+        return name;
+    }
+    
     protected void setHealth(float health){
         this.health = health;
     }
