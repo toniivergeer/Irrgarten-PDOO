@@ -22,14 +22,14 @@ public class Labyrinth {
     private static final int ROW = 0; 
     private static final int COL = 1;
     
-    private int nRows;
-    private int nCols;
-    private int exitRow;
-    private int exitCol;
+    private final int nRows;
+    private final int nCols;
+    private final int exitRow;
+    private final int exitCol;
     
-    private char[][] labyrinth; //Matriz de Estados de las Casillas.
-    private Monster[][] monsters; //Referencias a monsters.
-    private Player[][] players; //Referencias a players.
+    private final char[][] labyrinth; //Matriz de Estados de las Casillas.
+    private final Monster[][] monsters; //Referencias a monsters.
+    private final Player[][] players; //Referencias a players.
 
     // ----------------- CONSTRUCTOR -----------------
     
@@ -65,6 +65,14 @@ public class Labyrinth {
     
     // ----------------- METODOS PUBLIC -----------------
     
+    public void replacePlayer(Player oldPlayer, Player newPlayer) {
+        int row = oldPlayer.getRow();
+        int col = oldPlayer.getCol();
+
+        if (posOK(row, col) && players[row][col] == oldPlayer) {
+            players[row][col] = newPlayer;
+        }
+    }
     /**
      * @brief Distribuye los jugadores por el laberinto.
      * @param players Array de jugadores a distribuir.
@@ -175,7 +183,7 @@ public class Labyrinth {
      * @return Array de direcciones válidas.
      */
     public ArrayList<Directions> validMoves(int row, int col){
-        ArrayList<Directions> output = new ArrayList<Directions>();
+        ArrayList<Directions> output = new ArrayList<>();
         
         if(canStepOn(row+1, col)){
             output.add(Directions.DOWN);

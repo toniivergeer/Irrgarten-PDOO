@@ -23,8 +23,8 @@ public class Player extends LabyrinthCharacter{
     private static final int VOID = -1;
     private final char number;
     private int consecutiveHits; //no añadimos final porque va a cambiar.
-    private ArrayList<Weapon> weapons;
-    private ArrayList<Shield> shields;
+    private final ArrayList<Weapon> weapons;
+    private final ArrayList<Shield> shields;
     
     // ----------------- CONSTRUCTOR -----------------
     
@@ -48,6 +48,15 @@ public class Player extends LabyrinthCharacter{
      
         this.weapons = new ArrayList<>(); //declaramos como listas vacías.
         this.shields = new ArrayList<>(); //declaramos como listas vacías.
+    }
+    
+    public Player(Player other){
+        super(other);
+        this.number = other.number;
+        this.consecutiveHits = other.consecutiveHits;
+        super.setPos(other.getRow(), other.getCol());
+        this.weapons = new ArrayList<>(other.weapons);
+        this.shields = new ArrayList<>(other.shields);
     }
     
     // ----------------- METODOS PUBLIC -----------------
@@ -141,6 +150,44 @@ public class Player extends LabyrinthCharacter{
         return super.toString() + "-ConsecutiveHits: " + consecutiveHits + "\n";
     }
     
+    // ----------------- METODOS PROTECTED ---------------
+    
+    /**
+     * @brief Calcula la potencia de ataque de todas sus armas.
+     * @return Sumatoria del daño de todas las armas.
+     */
+    protected float sumWeapons(){
+        float sumW = 0.0f;
+        
+        for(Weapon w: weapons){ //recorremos toda la lista
+            sumW += w.attack();
+        }
+        
+        return sumW;
+    }
+    
+    /**
+     * @brief Calcula la protección de todos los escudos del jugador.
+     * @return Sumatoria de los escudos.
+     */
+    protected float sumShields(){
+        float sumS = 0.0f;
+        
+        for(Shield s: shields){
+            sumS += s.protect();
+        }
+        
+        return sumS;
+    }
+    
+    /**
+     * @brief Calcula la energía defensiva del jugador, basado en su nivel de
+     * inteligencia y la suma de sus escudos.
+     * @return Energía defensiva del jugador total.
+     */
+    protected float defensiveEnergy(){
+        return getIntelligence() + sumShields();
+    }
     
     // ----------------- METODOS PRIVATE -----------------
     
@@ -220,42 +267,6 @@ public class Player extends LabyrinthCharacter{
         */
     }
     
-    /**
-     * @brief Calcula la potencia de ataque de todas sus armas.
-     * @return Sumatoria del daño de todas las armas.
-     */
-    private float sumWeapons(){
-        float sumW = 0.0f;
-        
-        for(Weapon w: weapons){ //recorremos toda la lista
-            sumW += w.attack();
-        }
-        
-        return sumW;
-    }
-    
-    /**
-     * @brief Calcula la protección de todos los escudos del jugador.
-     * @return Sumatoria de los escudos.
-     */
-    private float sumShields(){
-        float sumS = 0.0f;
-        
-        for(Shield s: shields){
-            sumS += s.protect();
-        }
-        
-        return sumS;
-    }
-    
-    /**
-     * @brief Calcula la energía defensiva del jugador, basado en su nivel de
-     * inteligencia y la suma de sus escudos.
-     * @return Energía defensiva del jugador total.
-     */
-    private float defensiveEnergy(){
-        return getIntelligence() + sumShields();
-    }
     
     /**
      * @brief Gestiona el golpe recibido al jugador, y si éste pierde o no.

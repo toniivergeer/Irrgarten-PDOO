@@ -137,6 +137,15 @@ public class Game {
    
     // ----------------- METODOS PRIVATE -----------------
     
+    private void convertPlayer() {
+        Player oldPlayer = currentPlayer;
+        FuzzyPlayer fuzzy = new FuzzyPlayer(oldPlayer);
+
+        players.set(currentPlayerIndex, fuzzy);
+        currentPlayer = fuzzy;
+
+        labyrinth.replacePlayer(oldPlayer, fuzzy);
+    }
     /**
      * @brief Se configura el laberinto.
      * @post Laberinto creado con un total de N_MONSTRUOS repartidos aleatoriamente
@@ -255,7 +264,9 @@ public class Game {
         boolean resurrect = Dice.resurrectPlayer();
         
         if(resurrect){
-            currentPlayer.resurrect();
+            // ANTES: currentPlayer.resurrect();
+            // AHORA:
+            convertPlayer();
             logResurrected();
         }
         else{
