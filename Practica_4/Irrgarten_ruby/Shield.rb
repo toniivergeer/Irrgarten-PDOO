@@ -16,8 +16,8 @@ module Irrgarten
       return produce_effect
     end #protect
 
-    def to_s #clase toString()
-      return "Shield: #{super.to_s}"
+    def to_s #clase to_string()
+      return "Shield: #{super}" #ponemos super directamente si el nombre del hijo coincide con el padre
     end            
                              
   end #class Shield

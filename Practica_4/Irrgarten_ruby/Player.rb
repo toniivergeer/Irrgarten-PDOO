@@ -3,7 +3,7 @@
 module Irrgarten
 
     # Representa a un jugador de Irrgarten
-    class Player
+    class Player < LabyrinthCharacter
 
         MAX_WEAPONS = 2
         MAX_SHIELDS = 3
@@ -18,21 +18,33 @@ module Irrgarten
         # @param intelligence [Float] inteligencia
         # @param strength [Float] fuerza
         def initialize(number,intelligence,strength)
+            super("Player ##{number}",intelligence,strength,INITIAL_HEALTH)
+
             @number = number
-            @name = "Player ##{@number}"
-            @intelligence = intelligence
-            @strength = strength
-            @health = INITIAL_HEALTH
-            @row = VOID
-            @col = VOID
+            @consecutive_hits = 0
+
+            set_pos(VOID,VOID)
+
             @weapons = []
             @shields = []
-            @consecutive_hits = 0
+
         end #initialize
 
         # ----------------- METODOS PUBLIC -----------------
         
         public
+
+        def copy_player(other)
+            copy(other)
+            
+            @number = other.number
+            @consecutive_hits = other.consecutive_hits
+            
+            super.set_pos(other.get_row, other.get_col)
+
+            @weapons = other.weapons
+            @shields = other.shields
+        end
 
         # Revive al jugador, reestableciendo su salud y vaciando ambos arsenales.
         # También reestablece golpes consecutivos.
@@ -40,47 +52,14 @@ module Irrgarten
             @health = INITIAL_HEALTH
             @weapons = []
             @shields = []
-            resetHits()
+            reset_hits()
         end #resurrect
-
-        # Consultor.
-        # Devuelve la fila del jugador.
-        def get_row
-            return @row
-        end #get_row
-
-        # Consultor.
-        # Devuelve la columna del jugador.
-        def get_col
-            return @col
-        end #get_col
 
         # Consultor.
         # Devuelve el número del jugador.
         def get_number
             return @number
         end #get_number
-
-        # Consultor.
-        # Devuelve el nombre del jugador.
-        def get_name
-            return @name
-        end #get_name
-
-        # Establece la posición del jugador.
-        # @param row [Integer] Fila de la posición.
-        # @param col [Inteer] Columna de la posición.
-        # @post El objeto tiene establecida una posición marcada por (row,col).
-        def set_pos(row, col)
-            @row = row
-            @col = col
-        end #set_pos
-
-        # Consulta si el jugador está muerto (health <= 0).
-        # @return [Boolean] True si está muerto, Falso en caso contrario.
-        def dead
-            return (@health <= 0)
-        end #dead
 
         # Mueve al jugador en una dirección, consultando si está entre las válidas.
         # @param direction [Directions] dirección en la que se quiere mover.
@@ -101,7 +80,7 @@ module Irrgarten
         # Potencia de ataque total del jugador.
         # @return [Float] Potencia total.
         def attack
-            return @strength + sumWeapons()
+            return @strength + sum_weapons()
         end #attack
 
         # Defensa del jugador.
@@ -116,15 +95,15 @@ module Irrgarten
             w_reward = Dice.weapons_reward()
             s_reward = Dice.shields_reward()
 
-            for i in 1..w_reward
-                wnew = new_weapon()
-                receive_weapon(wnew)
-            end #for
+            w_reward.times do
+            wnew = new_weapon
+            receive_weapon(wnew)
+            end
 
-            for i in 1..s_reward
-                snew = new_shield()
-                receive_shield(snew)
-            end #for
+            s_reward.times do
+            snew = new_shield
+            receive_shield(snew)
+            end
 
             extra_health = Dice.health_reward()
             @health += extra_health
@@ -133,11 +112,7 @@ module Irrgarten
         # Redacta las estadísticas del jugador.
         # @return [String] Cadena con los atributos del jugador.
         def to_s
-            return "#{@name}\n \
-            - Health: #{@health}\n \
-            - Intelligence: #{@intelligence}\n \
-            - Strength: #{@strength}\n \
-            - (x,y): (#{get_row()},#{get_col()})\n \
+            return "#{super.to_s} \
             - Consecutive Hits: #{@consecutive_hits}\n"
         end #to_s
 
@@ -149,14 +124,8 @@ module Irrgarten
         # @param w [Weapon] Arma a recibir.
         # @post Se actualiza el arsenal (descartando las que cumplan la condición).
         def receive_weapon(w)
-            @weapons.each do |wi|
-                discard = wi.discard()
-
-                if(discard)
-                    @weapons.delete(wi)
-                end #if
-
-            end #each
+           
+            @weapons.reject! { |wi| wi.discard}
 
             size = @weapons.size()
 
@@ -169,14 +138,8 @@ module Irrgarten
         # @param s [Shield] Escudo a recibir.
         # @post Se actualiza el arsenal (descartando los que cumplan la condición).
         def receive_shield(s)
-            @shields.each do |si|
-                discard = si.discard()
-
-                if(discard)
-                    @shields.delete(si)
-                end #if
-
-            end #each
+            
+            @shields.reject! { |si| si.discard}
 
             size = @shields.size()
 
@@ -259,15 +222,11 @@ module Irrgarten
             @consecutive_hits = 0
         end #reset_hits
 
-        # Decrementa en una unidad los puntos de salud.
-        def got_wounded
-            @health -= 1
-        end #got_wounded
-        
         # Incrementa en una unidad los golpes consecutivos.
         def inc_consecutive_hits
             @consecutive_hits += 1
         end #inc_consecutive_hits
+    
+    end
 
-
-
+end

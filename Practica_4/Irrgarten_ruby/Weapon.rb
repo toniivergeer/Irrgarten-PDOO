@@ -13,7 +13,7 @@ module Irrgarten
     end
 
     def to_s #clase toString()
-      return "Weapon: #{super.to_s}"
+      return "Weapon: #{super}"
     end           
 
   end #class Weapon
