@@ -24,6 +24,8 @@ public class Player extends LabyrinthCharacter{
     private int consecutiveHits; //no añadimos final porque va a cambiar.
     private final ArrayList<Weapon> weapons;
     private final ArrayList<Shield> shields;
+    private WeaponCardDeck weaponCardDeck;
+    private ShieldCardDeck shieldCardDeck;
     
     // ----------------- CONSTRUCTOR -----------------
     
@@ -47,6 +49,9 @@ public class Player extends LabyrinthCharacter{
      
         this.weapons = new ArrayList<>(); //declaramos como listas vacías.
         this.shields = new ArrayList<>(); //declaramos como listas vacías.
+        
+        this.weaponCardDeck = new WeaponCardDeck();
+        this.shieldCardDeck = new ShieldCardDeck();
     }
     
     public Player(Player other){
@@ -56,6 +61,10 @@ public class Player extends LabyrinthCharacter{
         super.setPos(other.getRow(), other.getCol());
         this.weapons = new ArrayList<>(other.weapons);
         this.shields = new ArrayList<>(other.shields);
+        
+        this.weaponCardDeck = other.weaponCardDeck;
+        this.shieldCardDeck = other.shieldCardDeck;
+        
     }
     
     // ----------------- METODOS PUBLIC -----------------
@@ -128,12 +137,12 @@ public class Player extends LabyrinthCharacter{
         sReward = Dice.shieldsReward();
         
         for(int i = 1; i <= wReward; ++i){
-            Weapon wnew = newWeapon();
+            Weapon wnew = weaponCardDeck.nextCard();
             receiveWeapon(wnew);
         }
         
         for(int i = 1; i <= sReward; ++i){
-            Shield snew = newShield();
+            Shield snew = shieldCardDeck.nextCard();
             receiveShield(snew);
         }
         
