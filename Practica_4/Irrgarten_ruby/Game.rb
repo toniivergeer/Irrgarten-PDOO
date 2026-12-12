@@ -103,3 +103,19 @@ module Irrgarten
         # ----------------- METODOS PRIVATE -----------------
     
         private
+
+        def convert_player
+            old_player = @current_player
+            fuzzy = FuzzyPlayer.new(old_player)
+
+            @players[@current_player_index] = fuzzy
+
+            @current_player = fuzzy
+
+            @labyrinth.replace_player(old_player, fuzzy)
+
+
+        end
+    end
+
+end

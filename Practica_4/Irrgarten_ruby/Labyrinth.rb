@@ -44,6 +44,14 @@ module Irrgarten
 
         public 
         
+        def replace_player(old_player, new_player)
+            @row = old_player.get_row
+            @col = old.player.get_col
+            
+            if(pos_ok(@row, @col) && players[@row][@col] == old_player)
+                players[@row][@col] = new_player  
+            end
+        end
         # Distribuye los jugadores en posiciones aleatorias del Labyrinth.
         # @param players [Array] Array de jugadores a distribuir.
         def spread_players(players)
@@ -239,13 +247,13 @@ module Irrgarten
             pos = [row, col]
 
             switch direction
-            when Directions::UP
+                when Directions::UP
                 pos[0] -= 1
-            when Directions::DOWN
+                when Directions::DOWN
                 pos[0] += 1
-            when Directions::LEFT
+                when Directions::LEFT
                 pos[1] -= 1
-            when Directions::RIGHT
+                when Directions::RIGHT
                 pos[1] += 1
             end #switch
 
