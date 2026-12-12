@@ -74,6 +74,16 @@ module Irrgarten
             return (@@generator.rand(0.0..1.0) < probability)
         end
 
+        def self.next_step(preference, valid_moves, intelligence)
+            prob = intelligence / MAX_INTELLIGENCE
+            
+            if(@@generator.rand(0.0..1.0) < prob && valid_moves.include?(preference))
+                return preference
+            else
+                return valid_moves[random_pos(valid_moves.size()) ] unless valid_moves.empty?
+            end
+        end
+
     end #class Dice
 
 end #module Irrgarten

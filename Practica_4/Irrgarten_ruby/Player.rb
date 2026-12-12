@@ -112,7 +112,7 @@ module Irrgarten
         # Redacta las estadísticas del jugador.
         # @return [String] Cadena con los atributos del jugador.
         def to_s
-            return "#{super.to_s} \
+            return "#{super} \
             - Consecutive Hits: #{@consecutive_hits}\n"
         end #to_s
 
@@ -138,7 +138,7 @@ module Irrgarten
         # @param s [Shield] Escudo a recibir.
         # @post Se actualiza el arsenal (descartando los que cumplan la condición).
         def receive_shield(s)
-            
+
             @shields.reject! { |si| si.discard}
 
             size = @shields.size()

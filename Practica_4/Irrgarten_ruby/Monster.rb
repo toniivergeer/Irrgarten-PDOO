@@ -54,7 +54,7 @@ module Irrgarten
         # Redacta las estadísticas del monstruo.
         # @return [String] Cadena con el nombre, posición y atributos del monstruo.
         def to_s
-            return super.to_s
+            return super
         end #to_s
 
     end
