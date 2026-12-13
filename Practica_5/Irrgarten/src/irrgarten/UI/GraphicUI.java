@@ -14,12 +14,14 @@ import irrgarten.GameState;
 public class GraphicUI extends javax.swing.JFrame implements UI {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GraphicUI.class.getName());
-
+    private Cursors cursors;
+    
     /**
      * Creates new form GraphicUI
      */
     public GraphicUI() {
         initComponents();
+        cursors = new Cursors(this, true);
         setVisible(true);
     }
 
@@ -32,19 +34,80 @@ public class GraphicUI extends javax.swing.JFrame implements UI {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        scrollPane1 = new java.awt.ScrollPane();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        labyrinthArea = new javax.swing.JTextArea();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        playersArea = new javax.swing.JTextArea();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        monstersArea = new javax.swing.JTextArea();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        logArea = new javax.swing.JTextArea();
+        currentPlayerLabel = new javax.swing.JLabel();
+        winnerLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        labyrinthArea.setEditable(false);
+        labyrinthArea.setColumns(20);
+        labyrinthArea.setRows(5);
+        jScrollPane1.setViewportView(labyrinthArea);
+
+        playersArea.setEditable(false);
+        playersArea.setColumns(20);
+        playersArea.setRows(5);
+        jScrollPane2.setViewportView(playersArea);
+
+        monstersArea.setEditable(false);
+        monstersArea.setColumns(20);
+        monstersArea.setRows(5);
+        jScrollPane3.setViewportView(monstersArea);
+
+        logArea.setEditable(false);
+        logArea.setColumns(20);
+        logArea.setRows(5);
+        jScrollPane4.setViewportView(logArea);
+
+        currentPlayerLabel.setText("JUGADOR ACTUAL:");
+
+        winnerLabel.setText("GANADOR:");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 738, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(14, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 623, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jScrollPane2)
+                            .addComponent(jScrollPane3)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(currentPlayerLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 408, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(winnerLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addGap(13, 13, 13))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 481, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(currentPlayerLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 36, Short.MAX_VALUE)
+                    .addComponent(winnerLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18))
         );
 
         pack();
@@ -52,15 +115,42 @@ public class GraphicUI extends javax.swing.JFrame implements UI {
 
     @Override
     public Directions nextMove() {
-        return Directions.DOWN; // Temporal
+        return cursors.getDirection();
     }
 
     @Override
-    public void showGame(GameState gameState) {
-        // Pendiente de implementar
+public void showGame(GameState gameState) {
+
+    labyrinthArea.setText(gameState.getLabyrinth().toString());
+
+    playersArea.setText(gameState.getPlayers().toString());
+
+    monstersArea.setText(gameState.getMonsters().toString());
+
+    logArea.setText(gameState.getLog().toString());
+
+    currentPlayerLabel.setText("Jugador actual: "
+            + gameState.getCurrentPlayer());
+
+    if (gameState.getWinner()) {
+        winnerLabel.setText("¡Tenemos ganador!");
+    } else {
+        winnerLabel.setText("Sin ganador");
     }
+
+    repaint();
+}
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private java.awt.ScrollPane scrollPane1;
+    private javax.swing.JLabel currentPlayerLabel;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JTextArea labyrinthArea;
+    private javax.swing.JTextArea logArea;
+    private javax.swing.JTextArea monstersArea;
+    private javax.swing.JTextArea playersArea;
+    private javax.swing.JLabel winnerLabel;
     // End of variables declaration//GEN-END:variables
 }
